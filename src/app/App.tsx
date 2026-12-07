@@ -13,6 +13,14 @@ const titles: Record<string, string> = {
   '/about': 'About — Xyrus Babao',
 }
 
+const descriptions: Record<string, string> = {
+  '/': 'Xyrus Babao is a student at Paraparaumu College building hardware and software projects, including tab5-rfhunter, a handheld wireless scanner.',
+  '/projects':
+    'Hardware, firmware and web builds by Xyrus Babao, including tab5-rfhunter, Surge Sentinel and the Terminal Portfolio.',
+  '/about':
+    'Xyrus Babao is a student at Paraparaumu College building hardware and software projects. Read his background, hobbies and the languages he has learnt.',
+}
+
 function RouteEffects() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
@@ -26,6 +34,9 @@ function RouteEffects() {
     }
     window.scrollTo({ top: 0 })
     document.title = titles[pathname] ?? titles['/']
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute('content', descriptions[pathname] ?? descriptions['/'])
   }, [pathname, navigate])
   return null
 }

@@ -80,7 +80,11 @@ export function About() {
             <p className="mb-5 text-[11px] text-muted">
               <span className="text-accent">&gt;</span> cat profile.json
             </p>
-            <pre className="overflow-x-auto text-[11px] leading-[1.9] sm:text-[12px]">
+            <pre
+              tabIndex={0}
+              aria-label="Profile JSON"
+              className="max-w-full overflow-x-auto text-[11px] leading-[1.9] sm:text-[12px]"
+            >
               <code>
                 <span className="text-faint">{'{'}</span>
                 {[

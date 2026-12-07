@@ -41,6 +41,14 @@ jobs:
           cp dist/client/index.html dist/client/404.html
           touch dist/client/.nojekyll
 
+      - name: Verify route output
+        run: |
+          test -s dist/client/projects/index.html
+          test -s dist/client/about/index.html
+          test -s dist/client/404.html
+          grep -q '<title>Projects — Xyrus Babao</title>' dist/client/projects/index.html
+          grep -q '<title>About — Xyrus Babao</title>' dist/client/about/index.html
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
