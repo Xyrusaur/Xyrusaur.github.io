@@ -1,6 +1,6 @@
 // Strips files the Sites uploader refuses (hidden files and source maps)
 // from the build output, so `deploy.json` can point straight at dist/.
-import { readdirSync, rmSync, statSync } from 'node:fs'
+import { cpSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
 function clean(dir) {
@@ -14,4 +14,14 @@ function clean(dir) {
   }
 }
 
-clean(new URL('../dist', import.meta.url).pathname)
+const dist = new URL('../dist', import.meta.url).pathname
+clean(dist)
+
+// Give GitHub Pages real directory indexes for the client-side routes, so a
+// direct request to /projects or /about returns 200 instead of falling back
+// to the 404 page. App.tsx removes the trailing slash after the first render.
+for (const route of ['projects', 'about']) {
+  const directory = join(dist, 'client', route)
+  mkdirSync(directory, { recursive: true })
+  cpSync(join(dist, 'client', 'index.html'), join(directory, 'index.html'))
+}
