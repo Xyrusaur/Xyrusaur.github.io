@@ -1,0 +1,34 @@
+name: Add Bun lockfile
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Generate lockfile
+        run: bun install --lockfile-only
+
+      - name: Commit lockfile
+        run: |
+          set -euo pipefail
+          test -s bun.lock
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add bun.lock
+          if git diff --cached --quiet; then
+            echo 'bun.lock is already current'
+          else
+            git commit -m 'Add Bun lockfile'
+            git push
+          fi
