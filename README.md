@@ -31,6 +31,10 @@ bun test
 ## Deploy
 
 The public site is [xyrusaur.github.io](https://xyrusaur.github.io/). Pushes to
-`main` run `.github/workflows/deploy.yml`, which builds the site and publishes
-`dist/client` to GitHub Pages. The workflow adds `404.html` so the client-side
-`/projects` and `/about` routes also work on a direct load.
+`main` run `.github/workflows/deploy.yml`, which typechecks, tests and builds
+the site before publishing `dist/client` to GitHub Pages. The postbuild step
+copies `index.html` into `projects/` and `about/` so those routes answer with a
+200 on a direct load; `404.html` covers unknown paths.
+
+The Cloudflare Worker in `src/worker/` and `wrangler.jsonc` are kept for local
+and alternative hosting. GitHub Pages publishes only the static client.

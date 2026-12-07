@@ -133,12 +133,12 @@ export function About() {
           </p>
         </Reveal>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
           {languages.map((language, index) => {
             const Icon = languageIcon(language.name)
             return (
-              <Reveal key={language.name} className="h-full" delay={index * 0.08}>
-                <article className="flex h-full flex-col border border-line bg-surface/60 p-6">
+              <Reveal key={language.name} className="h-full min-w-0" delay={index * 0.08}>
+                <article className="flex h-full min-w-0 flex-col border border-line bg-surface/60 p-6">
                   <div className="flex items-center justify-between">
                     <Icon className="size-5 text-accent" aria-hidden />
                     <span className="text-[10px] tabular-nums tracking-[0.18em] text-faint">
@@ -149,7 +149,11 @@ export function About() {
                   <h3 className="mt-8 text-[22px] font-bold tracking-[-0.03em]">{language.name}</h3>
                   <p className="mt-3 text-[12px] leading-relaxed text-muted">{language.blurb}</p>
 
-                  <pre className="mt-6 overflow-x-auto border border-line bg-black px-3 py-2.5 text-[10.5px] text-accent/80">
+                  <pre
+                    tabIndex={0}
+                    aria-label={`${language.name} code sample`}
+                    className="mt-6 max-w-full overflow-x-auto border border-line bg-black px-3 py-2.5 text-[10.5px] text-accent/80"
+                  >
                     <code>{language.snippet}</code>
                   </pre>
 

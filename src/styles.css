@@ -220,3 +220,9 @@
     background-size: 100% 1px;
   }
 }
+
+/* Keep the auto-hiding header reachable when a keyboard user tabs into it.
+   Unlayered so it wins over the utility that hides the header. */
+header:focus-within {
+  translate: 0 0;
+}

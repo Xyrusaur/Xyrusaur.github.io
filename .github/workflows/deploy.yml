@@ -27,6 +27,12 @@ jobs:
       - name: Install dependencies
         run: bun install
 
+      - name: Check types
+        run: bun run typecheck
+
+      - name: Run tests
+        run: bun run test
+
       - name: Build static site
         run: bun run build
 

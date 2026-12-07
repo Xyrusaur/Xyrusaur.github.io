@@ -1,6 +1,5 @@
-// Strips files the Sites uploader refuses (hidden files and source maps)
-// from the build output, so `deploy.json` can point straight at dist/.
-import { cpSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs'
+// Strips hidden files and source maps from the build output before upload.
+import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 function clean(dir) {
@@ -20,8 +19,24 @@ clean(dist)
 // Give GitHub Pages real directory indexes for the client-side routes, so a
 // direct request to /projects or /about returns 200 instead of falling back
 // to the 404 page. App.tsx removes the trailing slash after the first render.
-for (const route of ['projects', 'about']) {
+const routes = {
+  projects: {
+    title: 'Projects — Xyrus Babao',
+    description:
+      'Hardware, firmware and web builds by Xyrus Babao, including tab5-rfhunter, Surge Sentinel and the Terminal Portfolio.',
+  },
+  about: {
+    title: 'About — Xyrus Babao',
+    description:
+      'Xyrus Babao is a student at Paraparaumu College building hardware and software projects. Read his background, hobbies and the languages he has learnt.',
+  },
+}
+
+for (const [route, meta] of Object.entries(routes)) {
   const directory = join(dist, 'client', route)
   mkdirSync(directory, { recursive: true })
-  cpSync(join(dist, 'client', 'index.html'), join(directory, 'index.html'))
+  const html = readFileSync(join(dist, 'client', 'index.html'), 'utf8')
+    .replace(/<title>.*?<\/title>/, `<title>${meta.title}</title>`)
+    .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${meta.description}$2`)
+  writeFileSync(join(directory, 'index.html'), html)
 }
