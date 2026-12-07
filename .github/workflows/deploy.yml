@@ -1,15 +1,12 @@
 name: Deploy portfolio to GitHub Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      cover_base_url:
-        description: Temporary HTTPS origin serving the project covers
-        required: false
-        type: string
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -22,33 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Fetch project covers if missing
-        if: ${{ inputs.cover_base_url != '' }}
-        env:
-          COVER_BASE_URL: ${{ inputs.cover_base_url }}
-        run: |
-          set -euo pipefail
-          mkdir -p public/images
-
-          fetch_cover() {
-            file="$1"
-            expected="$2"
-            curl -fsSL "$COVER_BASE_URL/$file" -o "public/images/$file"
-            echo "$expected  public/images/$file" | sha256sum -c -
-          }
-
-          fetch_cover rfhunter.webp b0e1d004db054942d8f0fb1a176aeb7d4147e2c77504c0f58976b26e83a67e7a
-          fetch_cover surge.webp e55e3996a2aaf6da7c41c805e0089a26ee0c19657f0155281a42b169b49967a1
-          fetch_cover matrix.webp fbde7d7b66c14576b19062b65806075ced447506b9b3d7637c621e40885bfcf3
-
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/images
-          if ! git diff --cached --quiet; then
-            git commit -m 'Add optimized project covers'
-            git push
-          fi
 
       - uses: oven-sh/setup-bun@v2
         with:
